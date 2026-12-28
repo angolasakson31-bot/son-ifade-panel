@@ -3,7 +3,7 @@ import {github, checkGemini} from './github.js';
 const $ = (s) => document.querySelector(s);
 const KEYS = [
   ['Seslendirme', [['GEMINI_API_KEY', 'Gemini API anahtarı', 'Anlatıcı sesini üretir. Kaydetmeden önce Google’da denenir.', 'https://aistudio.google.com/apikey']]],
-  ['YouTube', [['YOUTUBE_CLIENT_ID', 'İstemci kimliği', 'Google Cloud’da oluşturulan OAuth istemcisi.', 'https://console.cloud.google.com/apis/credentials'], ['YOUTUBE_CLIENT_SECRET', 'İstemci gizli anahtarı', 'Aynı OAuth istemcisinin gizli anahtarı.'], ['YOUTUBE_REFRESH_TOKEN', 'Yenileme anahtarı', 'Kanala yükleme izni. Bu adımı birlikte yapacağız.']]],
+  ['Otomatik paylaşım', [['BUFFER_API_KEY', 'Buffer API anahtarı', 'YouTube, Instagram ve TikTok’a tek yerden paylaşır.', 'https://publish.buffer.com/settings/api']]],
   ['Claude API', [['ANTHROPIC_API_KEY', 'Claude API anahtarı', 'Şimdilik gerekmiyor. İleride metin ve sahne seçimini otomatikleştirir.', 'https://platform.claude.com/settings/keys']]],
 ];
 const STATE = {'onay-bekliyor': ['Onay bekliyor', 'bekle'], duzeltme: ['Düzeltme istendi', 'bekle'], onaylandi: ['Onaylandı', 'var'], reddedildi: ['Reddedildi', ''], yayinda: ['Yayında', 'var']};
@@ -51,8 +51,7 @@ function keys() {
           say(checked ? `${title} kaydedildi` : 'Kaydedildi, ama Google’da denenemedi'); draw(); }); }}, input, button));
   };
   return [el('h2', {}, 'Anahtarlar'), el('p', {class: 'soluk'}, 'Yazdığın anahtar tarayıcında şifrelenip GitHub kasasına gönderilir. Panelde saklanmaz ve sonradan görüntülenemez.'),
-    ...KEYS.map(([group, list]) => el('section', {class: 'bolum'}, el('h3', {class: 'soluk'}, group), ...list.map(row))),
-    el('section', {class: 'bolum'}, el('h3', {class: 'soluk'}, 'Instagram ve TikTok'), el('p', {}, 'Yayın yöntemi seçilince bağlantı alanları buraya eklenecek.'))];
+    ...KEYS.map(([group, list]) => el('section', {class: 'bolum'}, el('h3', {class: 'soluk'}, group), ...list.map(row)))];
 }
 function settings() {
   const a = data.ayarlar, time = el('input', {type: 'time', id: 'saat', required: true, value: a.yayinSaati}), gap = el('select', {id: 'aralik'}, ...[[1, 'Her gün'], [2, 'İki günde bir'], [3, 'Üç günde bir'], [7, 'Haftada bir']].map(([v, t]) => el('option', {value: v, selected: v === a.gunAraligi}, t))), auto = el('input', {type: 'checkbox', checked: a.otomatikYayin}), button = el('button', {class: 'ana'}, 'Ayarları kaydet');
