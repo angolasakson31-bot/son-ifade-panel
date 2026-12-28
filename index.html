@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://api.github.com https://generativelanguage.googleapis.com; media-src blob:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Son İfade Paneli</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="giris" hidden>
+  <form id="giris-form" class="kagit">
+    <h1>Son İfade</h1>
+    <label for="parola">GitHub erişim anahtarı</label>
+    <input id="parola" type="password" autocomplete="off" spellcheck="false" required>
+    <label class="onay"><input id="hatirla" type="checkbox"> Bu cihazda hatırla</label>
+    <p>Anahtarın yok mu? <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub’da oluştur</a>. Yalnız <b>son-ifade</b> reposunu seç; <b>Contents</b> ve <b>Secrets</b> için “Read and write” izni ver.</p>
+    <button class="ana">Giriş yap</button>
+    <p class="mesaj" role="alert"></p>
+  </form>
+</main>
+<div id="panel" hidden>
+  <header><strong>Son İfade</strong>
+    <nav><a href="#videolar">Videolar</a><a href="#anahtarlar">Anahtarlar</a><a href="#ayarlar">Ayarlar</a></nav>
+    <button id="cikis" class="sade">Çıkış</button></header>
+  <main id="icerik"></main>
+</div>
+<p id="bildirim" role="status"></p>
+<noscript>Panelin çalışması için JavaScript gerekli.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

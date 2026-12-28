@@ -1,0 +1,35 @@
+@font-face{font-family:Oswald;font-weight:600;src:url(fonts/oswald-latin-ext-600-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Oswald;font-weight:600;src:url(fonts/oswald-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:Daktilo;src:url(fonts/courier-prime-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Daktilo;src:url(fonts/courier-prime-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+:root{color-scheme:dark;--zemin:#17110c;--yuzey:#231a13;--cizgi:#4a3a2b;--yazi:#f1e9da;--soluk:#bcab94;--kagit:#e6dcc4;--murekkep:#211a13;--kirmizi:#a3231b;--amber:#f0a94a;--yesil:#9cc28a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:17px/1.55 system-ui,sans-serif}
+h1,h2,h3,header strong{font-family:Oswald,sans-serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:2.1rem}h2{font-size:1.7rem}h3{font-size:1.2rem}p{margin:.4rem 0;max-width:65ch}a{color:var(--amber)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.dugme{min-height:44px;padding:.55rem 1.1rem;border:1px solid var(--cizgi);border-radius:4px;background:transparent;cursor:pointer}
+button:hover{border-color:var(--amber)}button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.ana{background:var(--kirmizi);border-color:var(--kirmizi);color:#fff;font-weight:600}.sade{border-color:transparent}
+input,select,textarea{width:100%;min-height:46px;padding:.6rem .75rem;background:#120d09;border:1px solid var(--cizgi);border-radius:4px}
+label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+#giris{min-height:100dvh;display:grid;place-items:center;padding:1rem}
+.kagit{width:min(400px,100%);padding:2rem;background:var(--kagit);color:var(--murekkep);box-shadow:0 20px 50px #0009}
+.kagit input{background:#fff8e8;border-color:#9b8a6b}.kagit .ana{width:100%;margin-top:1rem}.kagit .mesaj{color:var(--kirmizi);font-weight:600;min-height:1.6em}
+header{display:flex;align-items:center;gap:.5rem 1.5rem;padding:.7rem max(1rem,calc((100vw - 900px)/2));border-bottom:1px solid var(--cizgi);flex-wrap:wrap}
+header strong{font-size:1.3rem;color:var(--kagit)}nav{display:flex;gap:.25rem;flex:1}
+nav a{color:var(--soluk);text-decoration:none;padding:.6rem .7rem;border-bottom:3px solid transparent}nav a[aria-current]{color:var(--yazi);border-color:var(--kirmizi)}
+#icerik{max-width:900px;margin:auto;padding:2rem 1rem 6rem}
+.soluk{color:var(--soluk)}.bolum{margin-top:2.2rem}
+.satir{padding:1.2rem 0;border-top:1px solid var(--cizgi)}
+.bas{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
+.durum{font-family:Daktilo,monospace;color:var(--soluk)}.durum.var{color:var(--yesil)}.durum.bekle{color:var(--amber)}
+.ekle{display:flex;gap:.6rem;margin-top:.7rem}.ekle input{flex:1;min-width:0}
+.video{display:grid;grid-template-columns:240px 1fr;gap:1.5rem;padding:1.6rem 0;border-top:1px solid var(--cizgi)}
+video{width:100%;aspect-ratio:9/16;background:#000;border-radius:4px}.eylem{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.bos{background:var(--kagit);color:var(--murekkep);padding:1.6rem;margin-top:1.4rem}.bos a{color:var(--kirmizi)}
+.onay{display:flex;gap:.7rem;align-items:center;margin-top:1.3rem}.onay input{width:22px;min-height:22px;accent-color:var(--kirmizi)}
+.dar{max-width:420px}#bildirim{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);margin:0;padding:.8rem 1.2rem;width:max-content;max-width:92vw;background:var(--kagit);color:var(--murekkep);border-left:5px solid #4d7a3d;box-shadow:0 8px 30px #000a}#bildirim:empty{display:none}#bildirim.hata{border-color:var(--kirmizi)}
+@media(max-width:640px){header{padding-bottom:0}nav{order:3;flex-basis:100%;justify-content:space-between}#cikis{margin-left:auto}.video{grid-template-columns:1fr}video{max-height:70vh}.ekle{flex-direction:column}}
+.kagit a{color:var(--kirmizi)}.kagit input[type=checkbox]{width:22px;min-height:22px}
